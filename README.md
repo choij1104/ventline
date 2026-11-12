@@ -1,7 +1,7 @@
 # VENTLINE
 
 **Offline mechanical ventilation decision support for paramedics and critical care transport — and a research platform for closed-loop ventilator control.**
-Version 0.3.2 · Build 2026-10-24
+Version 0.3.3 · Build 2026-11-12
 
 A single-file, browser-resident decision engine for starting, adjusting, troubleshooting, and weaning mechanical ventilation. No backend, no external requests, no data transmission. Primary user: paramedics who run transport ventilators in ground, air, and prolonged field care.
 
@@ -57,6 +57,8 @@ Open `index.html` in any modern browser. Served over https (GitHub Pages) it ins
 Pediatric settings; sedation and paralytic dosing (CPG 92 refers to the JTS PFC Analgesia and Sedation CPG); prone positioning; ECMO; pressure-support step-down; hemodynamic module. Each waits for its primary source.
 
 ## Changelog
+
+**v0.3.3** — 2026-11-12. Source audit against JTS CPG 92 (09 Apr 2025). SAFE-SPO2-LOW (disconnect-and-bag alert at SpO₂ < 85 %) is now tagged LOCAL: CPG 92 gives no 85 % cut-off; its < 90 % threshold is already applied by CPG-OXY. No rule behavior changed.
 
 **v0.3.2** — 2026-10-24. CO₂ control: new CPG-ABG-FIRST prompt asks for an early blood gas while no PaCO₂–EtCO₂ gap is known; simulator delivers the first gas at 10 min. Cohort adds a pH ≥ 7.30 measure. 20-patient cohort (seed 2410): median time PaCO₂ 35–45 rose from 49 % to 67 %; rate see-saw 2 → 1 patient; 0 limit breaches; 6/6 emergencies detected.
 

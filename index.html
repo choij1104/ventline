@@ -13,9 +13,9 @@
 <meta name="description" content="Offline mechanical ventilation decision support for paramedics and critical care transport. Deterministic, citation-linked rule engine (JTS CPG 92 + ARDSnet), patient timeline, and a research simulator. No network calls.">
 <title>VENTLINE</title>
 <!--
-  VENTLINE v0.3.2 — Offline Mechanical Ventilation Decision Support (research platform build)
+  VENTLINE v0.3.3 — Offline Mechanical Ventilation Decision Support (research platform build)
   © 2026 HAKOYA LLC · Auravyx Systems · Jae Hyek Choi, PhD, DVSc
-  Build 2026-10-24. Single file. No network requests at runtime.
+  Build 2026-11-12. Single file. No network requests at runtime.
 
   ENGINE: state -> rules -> guardrails -> recommendation -> log
   Each rule carries an id and a source section. Modules register rules; new modules
@@ -218,7 +218,7 @@ ol.tl{padding-left:20px}
 <body>
 <div class="head">
   <div class="bar">
-    <h1>VENTLINE</h1><span class="ver">v0.3.2</span>
+    <h1>VENTLINE</h1><span class="ver">v0.3.3</span>
     <span class="sp"></span>
     <span class="net" id="net">no network use</span>
     <button id="themeBtn" type="button">DAY</button>
@@ -544,7 +544,7 @@ ol.tl{padding-left:20px}
 
 <!-- ================= ABOUT ================= -->
 <section class="page" id="p-about">
-  <h2>VENTLINE v0.3.2</h2>
+  <h2>VENTLINE v0.3.3</h2>
   <p>Offline, deterministic, citation-linked ventilator decision support for paramedics who run mechanical ventilators in transport and prolonged field care. Same inputs give the same output. Every step names its source.</p>
   <h3>How the engine works</h3>
   <p>Patient state → rules → guardrails → one next step → timeline. Rules live in modules (CPG 92, ARDSnet, safety). Guardrails clip any proposed change to the tighter of the protocol limit and the ventilator's range, and say so when they do. New modules — hemodynamics, sedation — register into the same engine.</p>
@@ -578,7 +578,7 @@ const SRC={
   ARDS:'ARDSnet card 07/2008',
 };
 const cite=(s,sec)=>`[${SRC[s]||s} · ${sec}]`;
-const VERSION='0.3.2';
+const VERSION='0.3.3';
 
 /* =====================================================================
    1. KNOWLEDGE
@@ -750,7 +750,7 @@ register({id:'SAFE',name:'Safety',rules:[
     if(c.vtKg<3.95)return{sev:'warn',title:`VT ${r1(c.vtKg)} mL/kg is below 4`,body:'Minimum is 4 mL/kg.',src:cite('ARDS','Plateau goal'),change:{vt:Math.round(4*c.p.kg)}};
   }},
   {id:'SAFE-SPO2-LOW',run:c=>{
-    if(c.has('spo2')&&c.m.spo2<85)return{sev:'crit',pri:7,title:`SpO₂ ${c.m.spo2} %`,body:'Treat as airway compromise until proven otherwise: disconnect, bag with 100 % O₂ and PEEP valve, run DOPE.',src:cite('CPG','Airway compromise; DOPE'),change:c.s.fio2<1?{fio2:1.0}:null};
+    if(c.has('spo2')&&c.m.spo2<85)return{sev:'crit',pri:7,title:`SpO₂ ${c.m.spo2} %`,body:'Treat as airway compromise until proven otherwise: disconnect, bag with 100 % O₂ and PEEP valve, run DOPE.',src:cite('CPG','Airway compromise; DOPE')+' — 85 % cut-off is LOCAL; CPG threshold < 90 % is handled by CPG-OXY',local:true,change:c.s.fio2<1?{fio2:1.0}:null};
   }},
   {id:'SAFE-REFRACT',run:c=>{
     // Protocol steps exhausted: FiO2 at max and PEEP at the ventilator/protocol ceiling, still hypoxemic.
