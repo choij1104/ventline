@@ -1,7 +1,7 @@
 # VENTLINE 1.0 — App Store Connect metadata (draft)
 
-- App Store name (30 max): VENTLINE: Setup to Sustain
-- Subtitle (30 max): Field Mechanical Vent Handbook
+- App Store name (30 max): Mechanical Ventilation Guide
+- Subtitle (30 max): VENTLINE · Setup to Sustain
 - Home-screen name (CFBundleDisplayName): VENTLINE
 - Bundle ID: com.hakoya.ventline · SKU: VENTLINE-IOS-001
 - Seller: HAKOYA LLC · Copyright: © 2026 HAKOYA LLC
