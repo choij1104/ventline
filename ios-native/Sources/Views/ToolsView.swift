@@ -71,7 +71,7 @@ struct ToolsView: View {
                 ForEach([4.0, 5, 6, 7, 8], id: \.self) { x in
                     let cur = abs(s.settings.vt / kg - x) < 0.25
                     VStack(spacing: 2) {
-                        Text("\(js(x)) mL/kg").font(VL.mono(11)).foregroundStyle(VL.dim)
+                        Text("\(js(x)) mL/kg").font(VL.mono(11, cur ? .bold : .regular)).foregroundStyle(cur ? VL.bg : VL.dim)
                         Text(js(jsRound(x * kg))).font(VL.mono(18, .bold)).foregroundStyle(cur ? VL.bg : VL.text)
                     }
                     .frame(maxWidth: .infinity).padding(.vertical, 8)
