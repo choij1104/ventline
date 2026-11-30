@@ -1,0 +1,92 @@
+# VENTLINE iOS 1.0 — native SwiftUI app (ios-native/). No web view.
+# On push to native-swiftui: engine parity test against the web engine, simulator compile,
+# and screenshots published to branch ci-shots. No signing, no secrets.
+# Signed TestFlight upload runs from choij1104/TOXCARD "iOS upload (other HAKOYA app)"
+# with repo=choij1104/ventline, ref=native-swiftui, folder=ios-native, scheme=VENTLINE.
+name: iOS native build (VENTLINE)
+on:
+  push:
+    branches: [native-swiftui]
+    paths: ["ios-native/**", ".github/workflows/ios-native.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ios-native
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Engine parity test (Swift engine vs web engine golden cases)
+        working-directory: ios-native
+        run: |
+          xcodebuild -version
+          xcrun swiftc -O Sources/Engine/*.swift Tests/main.swift -o "$RUNNER_TEMP/enginetest"
+          set +e
+          "$RUNNER_TEMP/enginetest" Tests/golden.json > "$RUNNER_TEMP/parity.txt" 2>&1
+          echo "PARITY_RC=$?" >> "$GITHUB_ENV"
+          cat "$RUNNER_TEMP/parity.txt"
+          tail -1 "$RUNNER_TEMP/parity.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Generate Xcode project
+        working-directory: ios-native
+        run: |
+          brew install xcodegen >/dev/null
+          xcodegen generate
+
+      - name: Compile for simulator
+        working-directory: ios-native
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project VENTLINE.xcodeproj -scheme VENTLINE \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee "$RUNNER_TEMP/build.log" | grep -E '^(\*\*|.*error:)' || true
+          grep -q '\*\* BUILD SUCCEEDED \*\*' "$RUNNER_TEMP/build.log" || { grep -E 'error:' "$RUNNER_TEMP/build.log" | head -80; exit 1; }
+          grep -E 'warning:' "$RUNNER_TEMP/build.log" | sort -u | head -40 || true
+
+      - name: Simulator screenshots
+        working-directory: ios-native
+        run: |
+          set -x
+          APP=$(find "$RUNNER_TEMP/dd" -name VENTLINE.app -path '*iphonesimulator*' | head -1)
+          DEV=$(xcrun simctl list devices available | grep -E 'iPhone 1[6-9] Pro Max \(' | head -1 | grep -oE '[0-9A-F-]{36}')
+          [ -n "$DEV" ] || DEV=$(xcrun simctl list devices available | grep -E 'iPhone' | head -1 | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$DEV" || true
+          xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl status_bar "$DEV" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 || true
+          xcrun simctl install "$DEV" "$APP"
+          mkdir -p "$RUNNER_TEMP/shots"
+          xcrun simctl launch "$DEV" com.hakoya.ventline; sleep 6
+          xcrun simctl io "$DEV" screenshot "$RUNNER_TEMP/shots/0-notice.png"
+          xcrun simctl terminate "$DEV" com.hakoya.ventline || true
+          xcrun simctl spawn "$DEV" defaults write com.hakoya.ventline acceptedNotice -bool YES
+          shot() { xcrun simctl terminate "$DEV" com.hakoya.ventline || true
+                   xcrun simctl launch "$DEV" com.hakoya.ventline -route "$2" -demo YES; sleep 6
+                   xcrun simctl io "$DEV" screenshot "$RUNNER_TEMP/shots/$1.png"; }
+          shot 1-vent tab:vent
+          shot 2-setup tab:setup
+          shot 3-trouble tab:trouble
+          shot 4-tools tab:tools
+          shot 5-practice tab:cases
+
+      - name: Publish screenshots to branch ci-shots
+        run: |
+          cp "$RUNNER_TEMP/parity.txt" "$RUNNER_TEMP/shots/" || true
+          cd "$RUNNER_TEMP/shots"
+          git init -q && git checkout -q -b ci-shots
+          git add . && git -c user.name=ci -c user.email=ci@localhost commit -q -m "shots ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-shots
+
+      - name: Fail if engine parity failed
+        if: env.PARITY_RC != '0'
+        run: exit 1

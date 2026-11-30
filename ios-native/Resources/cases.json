@@ -1,0 +1,771 @@
+[
+ {
+  "n": 1,
+  "title": "Blast, fast breathing",
+  "situation": "IED blast. Conscious, airway open, breathing 36/min, SpO2 89 %. Left thigh bleeding controlled by tourniquet. No blood given yet. A team member wants to intubate now.",
+  "vitals": [
+   [
+    "HR",
+    "138"
+   ],
+   [
+    "BP",
+    "78/44"
+   ],
+   [
+    "RR",
+    "36"
+   ],
+   [
+    "SpO2",
+    "89 %"
+   ],
+   [
+    "EtCO2 (mask)",
+    "28"
+   ]
+  ],
+  "questions": [
+   "Intubate now?",
+   "What causes the fast breathing?",
+   "What must happen first?"
+  ],
+  "steps": [
+   [
+    "Ask why he is breathing fast: shock and pneumothorax first",
+    "LA-1"
+   ],
+   [
+    "Hemorrhagic shock: resuscitate before intubation; induction + PPV can cause collapse",
+    "LA-5"
+   ],
+   [
+    "Chest: look for pneumothorax; PPV can make it tension",
+    "NN-12"
+   ],
+   [
+    "Low EtCO2 + fast breathing: think shock/acidosis, treat bleeding first",
+    "LA-3"
+   ],
+   [
+    "If a tube is still needed: two IV/IO, BP every 1–2 min, reduced induction dose",
+    "LA-5, LA-8"
+   ]
+  ],
+  "key": "Fast breathing with low EtCO2 in a bleeding patient is usually compensation. Blood first, then the airway."
+ },
+ {
+  "n": 2,
+  "title": "New patient on the 731",
+  "situation": "Male, 72 in tall, intubated for TBI (GCS 6). You are putting him on the Zoll EMV+ 731 for the first time. The vent shows its factory default.",
+  "vitals": [
+   [
+    "Height",
+    "72 in"
+   ],
+   [
+    "Factory screen",
+    "AC(V), 12, 1:3, 450, PEEP 5, FiO2 0.21"
+   ],
+   [
+    "SpO2",
+    "94 % on BVM"
+   ],
+   [
+    "EtCO2",
+    "—"
+   ]
+  ],
+  "questions": [
+   "What VT?",
+   "Which settings must change from the default?",
+   "TBI targets?"
+  ],
+  "steps": [
+   [
+    "PBW (ARDSnet) = 50 + 2.3 × (72 − 60) = 77.6 kg (TB-2), or IBW 76.4 kg (CPG 92, PF-3) → VT ≈ 458–466 mL (CPG 92 chart prints ~465)",
+    "PF-3, TB-2"
+   ],
+   [
+    "Factory default ≠ new-patient settings: rate 14, I:E 1:2, FiO2 1.0 then down",
+    "DV-1, PF-2"
+   ],
+   [
+    "Test on a test lung or taped glove first",
+    "PF-1"
+   ],
+   [
+    "Set alarms around the measured peak",
+    "PF-5"
+   ],
+   [
+    "TBI: SpO2 > 95 %, EtCO2 35–45, PEEP 5, HOB 30–60°",
+    "ER-22"
+   ]
+  ],
+  "key": "The factory screen is not a prescription. Height → PBW → VT, then the patient's targets."
+ },
+ {
+  "n": 3,
+  "title": "High-pressure alarm in the helicopter",
+  "situation": "Ten minutes into a flight. Peak pressure alarm. Peak was 24, now 41. SpO2 falling from 96 % to 90 %.",
+  "vitals": [
+   [
+    "Peak",
+    "41 (was 24)"
+   ],
+   [
+    "SpO2",
+    "90 % falling"
+   ],
+   [
+    "EtCO2",
+    "36"
+   ],
+   [
+    "BP",
+    "112/70"
+   ]
+  ],
+  "questions": [
+   "First action?",
+   "Work-up?",
+   "What if peak is high but plateau normal?"
+  ],
+  "steps": [
+   [
+    "Desaturating: off the vent, BVM 100 % O2 with PEEP valve",
+    "NN-1"
+   ],
+   [
+    "DOPE: tube depth, suction, chest, equipment",
+    "NN-1, NN-9"
+   ],
+   [
+    "High-pressure table: mainstem, plug, kink, pneumothorax, stacking, arousal",
+    "NN-2"
+   ],
+   [
+    "Peak high + plateau normal = resistance (kink, plug)",
+    "PF-11"
+   ],
+   [
+    "Suction if plugged; consider ETT exchange if catheter will not pass",
+    "NN-21"
+   ]
+  ],
+  "key": "Disconnect and bag first; troubleshoot with DOPE while the patient is safe. CCATT runs the same order in its DOPE algorithm (Appendix C)."
+ },
+ {
+  "n": 4,
+  "title": "EtCO2 drops to 12",
+  "situation": "Ventilated patient, stable for an hour. EtCO2 suddenly falls from 38 to 12. Waveform is small.",
+  "vitals": [
+   [
+    "EtCO2",
+    "12 (was 38)"
+   ],
+   [
+    "HR",
+    "—"
+   ],
+   [
+    "BP",
+    "not read yet"
+   ],
+   [
+    "SpO2",
+    "no waveform"
+   ]
+  ],
+  "questions": [
+   "First check?",
+   "Causes?",
+   "If no pulse?"
+  ],
+  "steps": [
+   [
+    "CHECK THE PULSE after a rapid drop",
+    "NN-6"
+   ],
+   [
+    "Low perfusion: hypovolemia, sepsis — resuscitate",
+    "NN-6"
+   ],
+   [
+    "Air trapping with high pressure: disconnect, full exhale",
+    "NN-7"
+   ],
+   [
+    "No pulse: CPR; EtCO2 10–20 = effective compressions",
+    "NN-11"
+   ],
+   [
+    "Look for tension pneumothorax",
+    "NN-12"
+   ]
+  ],
+  "key": "A sudden EtCO2 fall is a circulation problem until proven otherwise."
+ },
+ {
+  "n": 5,
+  "title": "BP falls after PEEP 10",
+  "situation": "Hypoxic chest-contusion patient. You raised PEEP from 5 to 10. BP falls from 110/70 to 82/50. Peak is rising breath by breath.",
+  "vitals": [
+   [
+    "BP",
+    "82/50"
+   ],
+   [
+    "Peak",
+    "rising"
+   ],
+   [
+    "Rate",
+    "28"
+   ],
+   [
+    "I:E",
+    "1:2"
+   ]
+  ],
+  "questions": [
+   "What is happening?",
+   "Emergency fix?",
+   "Then?"
+  ],
+  "steps": [
+   [
+    "Rising peak + falling BP: suspect stacking / auto-PEEP or tension",
+    "NN-7, NN-12"
+   ],
+   [
+    "Disconnect the circuit 3–5 s, reconnect",
+    "NN-7"
+   ],
+   [
+    "Lower VT, change timing (longer exhale), treat resistance",
+    "NN-7, PF-7"
+   ],
+   [
+    "PEEP lowers BP in hypovolemia: volume may be needed",
+    "NN-20, ER-13"
+   ],
+   [
+    "Still low: needle decompression, think bilateral",
+    "NN-12"
+   ]
+  ],
+  "key": "High rate and short exhale trap air. Let it out, then fix the timing."
+ },
+ {
+  "n": 6,
+  "title": "Is this ARDS?",
+  "situation": "Day 3 after blast injury and 14 units of blood. Bilateral opacities on CXR. On PEEP 10, FiO2 0.6, PaO2 66.",
+  "vitals": [
+   [
+    "PaO2",
+    "66"
+   ],
+   [
+    "FiO2",
+    "0.6"
+   ],
+   [
+    "PEEP",
+    "10"
+   ],
+   [
+    "Plateau",
+    "33"
+   ]
+  ],
+  "questions": [
+   "P/F and grade?",
+   "VT and plateau steps?",
+   "Who to call?"
+  ],
+  "steps": [
+   [
+    "P/F = 66 ÷ 0.6 = 110 → moderate (if Berlin criteria met)",
+    "ER-16, TB-11"
+   ],
+   [
+    "VT 6 mL/kg PBW; plateau > 30 → VT down 1 mL/kg (min 4)",
+    "ER-1, ER-17"
+   ],
+   [
+    "PEEP/FiO2 along one ARDSnet table",
+    "ER-2, TB-13"
+   ],
+   [
+    "FiO2 > 0.6 or plateau > 32 → consult ECMO team",
+    "ER-5"
+   ],
+   [
+    "Fluids: stop maintenance fluid; diurese if BP allows",
+    "ER-19"
+   ]
+  ],
+  "key": "Grade it, protect the lung, and call early."
+ },
+ {
+  "n": 7,
+  "title": "Fit to fly?",
+  "situation": "Role 3 patient on PEEP 16, FiO2 0.8, plateau 31, pH 7.22. Departure in 2 hours. The team asks to extubate him first \"so he travels easier\".",
+  "vitals": [
+   [
+    "PEEP / FiO2",
+    "16 / 0.8"
+   ],
+   [
+    "Plateau",
+    "31"
+   ],
+   [
+    "pH",
+    "7.22"
+   ],
+   [
+    "Trend",
+    "support rising"
+   ]
+  ],
+  "questions": [
+   "Extubate?",
+   "Fly?",
+   "Who decides with you?"
+  ],
+  "steps": [
+   [
+    "Do not extubate before flight (CCATT); not within 4 h of take-off (CPG 45)",
+    "ER-6, ER-38"
+   ],
+   [
+    "PEEP/FiO2 > 14/0.7 → careful risk/benefit; rising support is worse",
+    "ER-4"
+   ],
+   [
+    "ECMO consult: PEEP > 14, FiO2 > 0.6, pH < 7.25",
+    "ER-5"
+   ],
+   [
+    "ACCET triggers he meets: FiO2 > 0.7; PEEP > 15 with plateau > 30. Check the rest (P/F < 100, pH < 7.25 on lung-protective settings)",
+    "ER-5"
+   ],
+   [
+    "Need ~20 % room to raise settings at altitude",
+    "ER-6"
+   ]
+  ],
+  "key": "Rising support plus no reserve is a high-risk move: get the ECMO/ACCET team involved."
+ },
+ {
+  "n": 8,
+  "title": "Herniating on the ground",
+  "situation": "TBI, intubated. Right pupil now blown, BP 180/60, HR 48, irregular breathing. EtCO2 40.",
+  "vitals": [
+   [
+    "Pupil",
+    "right dilated"
+   ],
+   [
+    "BP / HR",
+    "180/60, 48"
+   ],
+   [
+    "EtCO2",
+    "40"
+   ],
+   [
+    "SpO2",
+    "97 %"
+   ]
+  ],
+  "questions": [
+   "What is this?",
+   "Ventilation change?",
+   "Other measures?"
+  ],
+  "steps": [
+   [
+    "Cushing's triad + blown pupil: impending herniation",
+    "ER-23"
+   ],
+   [
+    "Brief hyperventilation only; CPG 39 goal 30–35, not below 30; CPG 63 ≤ 20 min to 35",
+    "ER-23"
+   ],
+   [
+    "Hypertonic saline 3 % 250 mL over 20 min",
+    "ER-23"
+   ],
+   [
+    "HOB 30–60°, neck midline, collar off the veins",
+    "ER-22"
+   ],
+   [
+    "Expert consultation now",
+    "ER-23, ER-43"
+   ]
+  ],
+  "key": "Hyperventilation is a short bridge, not a treatment."
+ },
+ {
+  "n": 9,
+  "title": "Smoke and a closed room",
+  "situation": "Vehicle fire casualty, found in the hull. Hoarse, soot at nostrils, 45 % TBSA burns. Confused. SpO2 98 %.",
+  "vitals": [
+   [
+    "TBSA",
+    "45 %"
+   ],
+   [
+    "Voice",
+    "hoarse"
+   ],
+   [
+    "SpO2",
+    "98 %"
+   ],
+   [
+    "Lactate",
+    "11"
+   ]
+  ],
+  "questions": [
+   "Airway?",
+   "Trust the SpO2?",
+   "Antidote?"
+  ],
+  "steps": [
+   [
+    "Intubate: inhalation signs, > 40 % TBSA; size 8 ETT; no tape",
+    "LA-14, LA-4"
+   ],
+   [
+    "Do not plan on a supraglottic airway — edema makes it ineffective",
+    "LA-12"
+   ],
+   [
+    "SpO2 may look normal with CO; give 100 % O2",
+    "NN-16, PF-13"
+   ],
+   [
+    "Lactate > 8: think cyanide → hydroxocobalamin 5 g IV",
+    "NN-16, NN-25"
+   ],
+   [
+    "On the vent: heparin/albuterol nebs; ARDS ventilation",
+    "NN-22"
+   ]
+  ],
+  "key": "A normal SpO2 does not rule out CO poisoning."
+ },
+ {
+  "n": 10,
+  "title": "Nerve agent casualty",
+  "situation": "Chemical attack. Casualty drowning in secretions, wheezing, pinpoint pupils, HR 128. Already received 3 ATNAA and 1 CANA. Intubated in the cold zone.",
+  "vitals": [
+   [
+    "Secretions",
+    "copious"
+   ],
+   [
+    "HR",
+    "128"
+   ],
+   [
+    "Pupils",
+    "pinpoint"
+   ],
+   [
+    "Peak",
+    "38"
+   ]
+  ],
+  "questions": [
+   "More atropine with HR 128?",
+   "Endpoint?",
+   "Vent choice?"
+  ],
+  "steps": [
+   [
+    "Tachycardia is not a contraindication to atropine",
+    "NN-23"
+   ],
+   [
+    "Not improved after 3 ATNAA + 1 CANA → scopolamine 0.8 mg IV/IO, or atropine 2 → 4 → 8 → 16 mg every 3–5 min",
+    "NN-23"
+   ],
+   [
+    "Controlled → atropine drip at 10 %/h of the total bolus dose",
+    "NN-23"
+   ],
+   [
+    "Still altered when dry → midazolam 10 mg",
+    "NN-23"
+   ],
+   [
+    "High peak: suction, bronchospasm — DOPE table",
+    "NN-2, NN-21"
+   ]
+  ],
+  "key": "Dry lungs are the endpoint, not the heart rate."
+ },
+ {
+  "n": 11,
+  "title": "Pulled from the water",
+  "situation": "Diver recovered after ~4 minutes underwater. Not breathing, has a pulse. Water 15 °C.",
+  "vitals": [
+   [
+    "Breathing",
+    "none"
+   ],
+   [
+    "Pulse",
+    "present"
+   ],
+   [
+    "Core temp",
+    "33 °C"
+   ],
+   [
+    "SpO2",
+    "—"
+   ]
+  ],
+  "questions": [
+   "First breaths?",
+   "Airway device?",
+   "Ventilator plan?"
+  ],
+  "steps": [
+   [
+    "5 rescue breaths first (recruitment). Pulse present → keep ventilating",
+    "ER-39"
+   ],
+   [
+    "No SGA; definitive airway when able; expect vomiting. Diver: suspect arterial gas embolism",
+    "ER-39"
+   ],
+   [
+    "Early PEEP; SpO2 92–96 %",
+    "ER-39"
+   ],
+   [
+    "Moderate hypothermia: active external rewarming",
+    "NN-26"
+   ],
+   [
+    "ICU: hold PEEP 48 h before weaning; VT 6; avoid permissive hypercapnia unless neuro status intact",
+    "ER-40"
+   ]
+  ],
+  "key": "Drowning lungs lose surfactant: PEEP early, and keep it."
+ },
+ {
+  "n": 12,
+  "title": "Oxygen for the move",
+  "situation": "Ground then air transfer, planned 90 min. Patient on VE 8 L/min, FiO2 0.6. You have D cylinders only.",
+  "vitals": [
+   [
+    "VE",
+    "8 L/min"
+   ],
+   [
+    "FiO2",
+    "0.6"
+   ],
+   [
+    "Planned time",
+    "90 min"
+   ],
+   [
+    "Cylinders",
+    "D (≈ 425 L)"
+   ]
+  ],
+  "questions": [
+   "O2 per minute?",
+   "Planning time?",
+   "How many D cylinders?"
+  ],
+  "steps": [
+   [
+    "O2 = VE × FiO2 = 4.8 L/min",
+    "PF-4, TB-9"
+   ],
+   [
+    "Plan 2–3 × time: 180–270 min",
+    "ER-30"
+   ],
+   [
+    "CPG 92 way: 4.8 × 90 min = 432 L × 1.5–2 = 648–864 L → 2–3 D cylinders",
+    "PF-4, TB-10"
+   ],
+   [
+    "CPG 97 way: 4.8 × 180–270 min = 864–1,296 L → 3–4 D cylinders. Use one method; do not multiply both factors",
+    "ER-30, TB-10"
+   ],
+   [
+    "Lower FiO2 needs on the ground first if safe",
+    "PF-15"
+   ]
+  ],
+  "key": "Do the arithmetic before wheels-up; the aircraft cannot resupply oxygen."
+ },
+ {
+  "n": 13,
+  "title": "Child in respiratory failure",
+  "situation": "Six-year-old, 20 kg, after a building collapse. Needs a definitive airway. You have an adult kit and a SAVe II.",
+  "vitals": [
+   [
+    "Age",
+    "6"
+   ],
+   [
+    "Weight",
+    "20 kg"
+   ],
+   [
+    "SpO2",
+    "86 %"
+   ],
+   [
+    "Device",
+    "SAVe II"
+   ]
+  ],
+  "questions": [
+   "Tube size and depth?",
+   "Cric?",
+   "Can the SAVe II ventilate him?"
+  ],
+  "steps": [
+   [
+    "ETT 5.0 (6 ÷ 4 + 3.5), depth 16 cm. The CPG 92 adult kit has 6.0–8.5 only: get the pediatric kit / Broselow; have 4.5 and 5.5 ready",
+    "LA-17, TB-15, PF-16"
+   ],
+   [
+    "No surgical cric under 12: LMA first; BVM, SGA or needle cric 12–14 gauge",
+    "LA-17"
+   ],
+   [
+    "VT 5–8 mL/kg = 100–160 mL",
+    "TB-16"
+   ],
+   [
+    "SAVe II is for adults > 45 kg: not for him",
+    "DV-2, LA-17"
+   ],
+   [
+    "BVM gently, to chest rise only",
+    "LA-17"
+   ]
+  ],
+  "key": "Check that the ventilator fits the child before you intubate."
+ },
+ {
+  "n": 14,
+  "title": "Fighting the ventilator",
+  "situation": "Day 2 patient, calm until now. Suddenly agitated, breathing over the vent, high-pressure alarms. The nurse draws up more midazolam.",
+  "vitals": [
+   [
+    "RASS",
+    "+3"
+   ],
+   [
+    "Peak",
+    "44"
+   ],
+   [
+    "SpO2",
+    "89 %"
+   ],
+   [
+    "EtCO2",
+    "29"
+   ]
+  ],
+  "questions": [
+   "Sedate now?",
+   "What to rule out?",
+   "Then sedation plan?"
+  ],
+  "steps": [
+   [
+    "Desaturating: disconnect and bag 100 % O2 first. Do not re-sedate by reflex",
+    "NN-1, NN-8"
+   ],
+   [
+    "DOPE + high-pressure table (tube, plug, pneumothorax)",
+    "NN-1, NN-2"
+   ],
+   [
+    "Capnogram cleft = asynchrony",
+    "NN-10"
+   ],
+   [
+    "Then analgesia first, ketamine-based sedation, set a RASS target (deep with a protected airway per CPG 61)",
+    "ER-25, ER-26, ER-27"
+   ],
+   [
+    "Persistent dyssynchrony in ARDS: consider paralysis (cisatracurium)",
+    "ER-18, ER-19"
+   ]
+  ],
+  "key": "Agitation on the vent is a symptom. Find the cause before the syringe."
+ },
+ {
+  "n": 15,
+  "title": "Weaning on day 5",
+  "situation": "Patient improving. FiO2 0.4, PEEP 6, SBP 110 off pressors, breathing on his own. Transfer flight in 24 h.",
+  "vitals": [
+   [
+    "FiO2 / PEEP",
+    "0.4 / 6"
+   ],
+   [
+    "pH",
+    "7.38"
+   ],
+   [
+    "SBP",
+    "110, no pressors"
+   ],
+   [
+    "NMB",
+    "none"
+   ]
+  ],
+  "questions": [
+   "Ready for SBT?",
+   "How to run it?",
+   "Extubate before the flight?"
+  ],
+  "steps": [
+   [
+    "ARDSnet: FiO2 ≤ 0.40 and PEEP ≤ 8 → SBT",
+    "ER-21"
+   ],
+   [
+    "CPG 45 readiness: P/F ≥ 150 or SpO2 ≥ 90 on FiO2 ≤ 0.5 and PEEP ≤ 8, pH > 7.25",
+    "ER-37"
+   ],
+   [
+    "Lower PEEP to ≤ 5 for the trial; SBT up to 120 min; CPAP ≤ 5 with PS ≤ 5",
+    "ER-21"
+   ],
+   [
+    "Passed ≥ 30 min → consider extubation",
+    "ER-21"
+   ],
+   [
+    "Not < 4 h before take-off; weigh CCATT caution",
+    "ER-38, ER-6"
+   ]
+  ],
+  "key": "Liberate early — but time it away from the flight."
+ }
+]
