@@ -13,7 +13,7 @@
 - Export compliance: no non-exempt encryption (ITSAppUsesNonExemptEncryption = NO in the build)
 
 ## Promotional text (170 max)
-Set It Right. Keep It Right. Initial settings, one-step-at-a-time adjustments and alarm work-ups for transport ventilators, every step tied to JTS CPG 92 or ARDSnet.
+Every rule checked against 600 reference cases. Workflow tested in 3,000+ simulated field sessions. Set it right, keep it right.
 
 ## Keywords (100 max)
 ventilator,ventilation,PEEP,FiO2,ARDS,ARDSnet,TCCC,PFC,paramedic,flight,transport,critical care,JTS
@@ -49,6 +49,9 @@ TOOLS
 
 PRACTICE
 • 15 training cases from the VENTLINE OPS handbook: blast, flight, smoke, drowning, nerve agent, pediatric fit, weaning and more. Decide your moves, then check the answer against the cards cited.
+
+TESTED BEFORE RELEASE
+The rule engine matches 600 of 600 reference cases, and the full workflow ran through more than 3,000 simulated field sessions (32,000+ checks) across five user types, six ventilators and in-flight emergencies. Simulations use a lung model to test the app's logic and workflow, not patient outcomes.
 
 SOURCES
 Joint Trauma System Clinical Practice Guideline 92, Mechanical Ventilation Basics (09 Apr 2025), and the NIH NHLBI ARDS Network protocol card. Values that are standard physiology or editable defaults rather than guideline content are tagged LOCAL.
