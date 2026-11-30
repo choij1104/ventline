@@ -3,7 +3,7 @@ import SwiftUI
 
 // On-device session state. Nothing leaves the device; there is no account and no network.
 
-enum ItemState: String, Codable { case open, done, sensed, skip, recheck }
+enum ItemState: String, Codable { case open, done, sensed, skip, recheck, known }
 
 struct ChecklistItem: Codable, Identifiable {
     var rec: Rec
@@ -17,13 +17,18 @@ struct Checklist: Codable {
     var sev: Sev
     var items: [ChecklistItem]
 
-    var actionable: [ChecklistItem] { items.filter { $0.state != .sensed } }
+    var actionable: [ChecklistItem] { items.filter { $0.state != .sensed && $0.state != .known } }
+    var knownCount: Int { items.filter { $0.state == .known }.count }
     var doneCount: Int { actionable.filter { $0.state != .open }.count }
     var activeIndex: Int? { items.firstIndex { $0.state == .open } }
 
-    static func build(_ recs: [Rec]) -> Checklist {
+    /// `acked`: advisories (no setting change) already checked for this patient. If one comes back
+    /// word for word it is folded as "already checked" instead of asking for another tap.
+    /// WARNING-level (crit) items are never folded.
+    static func build(_ recs: [Rec], acked: Set<String> = []) -> Checklist {
         let act = recs.filter { $0.sev != .ok }, sensed = recs.filter { $0.sev == .ok }
-        let items = act.map { ChecklistItem(rec: $0, state: .open) } + sensed.map { ChecklistItem(rec: $0, state: .sensed) }
+        let items = act.map { ChecklistItem(rec: $0, state: ($0.change == nil && $0.sev != .crit && acked.contains($0.uid)) ? .known : .open) }
+            + sensed.map { ChecklistItem(rec: $0, state: .sensed) }
         var lit: [Category] = []
         for r in act where (r.sev == .crit || r.sev == .warn) && r.category != .info && !lit.contains(r.category) { lit.append(r.category) }
         let sev: Sev = act.contains { $0.sev == .crit } ? .crit : act.contains { $0.sev == .warn } ? .warn : .ok
@@ -36,7 +41,7 @@ struct Checklist: Codable {
         var st: [Category: Sev] = [:]
         for it in items where it.rec.category != .info {
             var s = it.rec.sev
-            if [.done, .skip, .recheck].contains(it.state) { s = s == .crit ? .warn : s == .warn ? .info : s }
+            if [.done, .skip, .recheck, .known].contains(it.state) { s = s == .crit ? .warn : s == .warn ? .info : s }
             if let cur = st[it.rec.category] { if s.rank > cur.rank || (cur == .ok && s != .ok) { st[it.rec.category] = s } } else { st[it.rec.category] = s }
         }
         return st
@@ -65,6 +70,7 @@ struct Session: Codable {
     var lastMeas = Measurements()
     var log: [LogEntry] = []
     var demo = false
+    var acked: [String]? = nil
 }
 
 @MainActor
@@ -73,6 +79,7 @@ final class Store: ObservableObject {
     @Published var acceptedNotice: Bool { didSet { UserDefaults.standard.set(acceptedNotice, forKey: "acceptedNotice") } }
     @Published var tab: Tab = .vent
     @Published var toast: String? = nil
+    @Published var checkSeq = 0
     @Published var practiceDone: Set<Int> { didSet { UserDefaults.standard.set(Array(practiceDone), forKey: "practiceDone") } }
 
     enum Tab: String, Hashable { case vent, setup, trouble, tools, cases }
@@ -126,11 +133,12 @@ final class Store: ObservableObject {
         let res = Engine.evaluate(m, &st)
         s.gap = st.gap
         s.lastRecs = res.recs
-        s.checklist = Checklist.build(res.recs)
+        s.checklist = Checklist.build(res.recs, acked: Set(s.acked ?? []))
         s.lastMeas = m
         s.log.append(LogEntry(kind: .check, text: "Next: \(res.next?.title ?? "none")", meas: m, settings: s.settings))
         if s.log.count > 2000 { s.log.removeFirst(s.log.count - 2000) }
         session = s
+        checkSeq += 1
         return []
     }
 
@@ -155,6 +163,9 @@ final class Store: ObservableObject {
         guard var s = session, var cl = s.checklist, idx < cl.items.count else { return }
         cl.items[idx].state = .done; cl.items[idx].acknowledged = true
         s.checklist = cl
+        var a = s.acked ?? []
+        if !a.contains(cl.items[idx].rec.uid) { a.append(cl.items[idx].rec.uid) }
+        s.acked = a
         s.log.append(LogEntry(kind: .checked, text: "\(cl.items[idx].rec.id): \(cl.items[idx].rec.title)"))
         session = s
     }

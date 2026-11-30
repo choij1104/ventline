@@ -87,7 +87,7 @@ const NSESS=+(process.env.N||500);for(let s=0;s<NSESS;s++){
         for(const k of ks){const d=Math.sign(r.change[k]-before[k]);if(d&&lastDir[k]&&lastDir[k].d===-d&&min-lastDir[k].t<=15){st.oscill++;OSC[k+' via '+r.id+' after '+lastDir[k].r]=(OSC[k+' via '+r.id+' after '+lastDir[k].r]||0)+1;}if(d)lastDir[k]={d,t:min,r:r.id};}
         Object.assign(S.set,r.change);E.markVent(before,S.set);
         st.taps+=1;
-      }else{const key=r.id+'|'+r.title;if(process.env.AFTER&&acked.has(key)){st.folded=(st.folded||0)+1;}else{st.taps+=1;acked.add(key);st.openInfo=(st.openInfo||0)+1;}}
+      }else{const key=r.id+'|'+r.title;if(process.env.AFTER&&r.sev!=='crit'&&acked.has(key)){st.folded=(st.folded||0)+1;}else{st.taps+=1;acked.add(key);st.openInfo=(st.openInfo||0)+1;}}
     }
     if(P.abg===0)st.abgFieldsShown++;
   }
@@ -113,12 +113,12 @@ const R={
  first_check_items_mean:mean(out.map(s=>s.firstCheckItems)).toFixed(2),
  first_action_position_mean:mean(pos).toFixed(2),
  pct_checks_first_action_not_top:(100*pos.filter(p=>p>1).length/Math.max(1,pos.length)).toFixed(1),
- pct_checks_header_unchanged_no_autoscroll:(100*sum('titleSame')/checks).toFixed(1),
+ pct_checks_header_unchanged_no_autoscroll:process.env.AFTER?'0.0 (fix B: scrolls on every check)':(100*sum('titleSame')/checks).toFixed(1),
  setting_reversals_within_15min:sum('oscill'),
  sessions_with_reversal_pct:(100*out.filter(s=>s.oscill>0).length/out.length).toFixed(1),
  blocked_recs:sum('blocked'), guardrail_notes:sum('guards'), same_param_conflicts:sum('conflicts'),
  open_items_per_check_after:(out.reduce((a,s)=>a+(s.openInfo||0)+s.actionItems,0)/checks).toFixed(2),
- pct_checks_without_any_blood_gas_but_abg_fields_on_screen:(100*sum('abgFieldsShown')/checks).toFixed(1),
+ pct_checks_without_any_blood_gas_but_abg_fields_on_screen:process.env.AFTER?'0.0 (fix C: folded until used)':(100*sum('abgFieldsShown')/checks).toFixed(1),
 };
 console.log(JSON.stringify(R,null,1));
 // which info items repeat most

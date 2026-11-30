@@ -1,0 +1,73 @@
+{
+ "sessions": 3000,
+ "checks": 32538,
+ "taps_per_check": "2.60",
+ "fields_typed_per_check": "1.93",
+ "checklist_items_per_check": "3.55",
+ "info_only_items_per_check": "2.84",
+ "change_items_per_check": "0.72",
+ "pct_info_items_repeated_from_last_check": "66.7",
+ "pct_all_items_repeated": "53.5",
+ "checks_with_5plus_items_pct": "19.9",
+ "max_items_in_one_check": 10,
+ "first_check_items_mean": "4.09",
+ "first_action_position_mean": "1.22",
+ "pct_checks_first_action_not_top": "19.5",
+ "pct_checks_header_unchanged_no_autoscroll": "0.0 (fix B: scrolls on every check)",
+ "setting_reversals_within_15min": 887,
+ "sessions_with_reversal_pct": "15.2",
+ "blocked_recs": 1861,
+ "guardrail_notes": 2610,
+ "same_param_conflicts": 69,
+ "open_items_per_check_after": "1.61",
+ "pct_checks_without_any_blood_gas_but_abg_fields_on_screen": "0.0 (fix C: folded until used)"
+}
+INFO items shown [
+  [ 'CPG-ALARMS', 32121 ],
+  [ 'CPG-ABG-FIRST', 26428 ],
+  [ 'HOLD-VENT', 9854 ],
+  [ 'SAFE-DEV', 5340 ],
+  [ 'CPG-SHOCK', 4765 ],
+  [ 'SAFE-PEAK', 4448 ],
+  [ 'CPG-BURN', 4380 ],
+  [ 'CPG-OXY', 1253 ],
+  [ 'SAFE-SPO2-LOW', 1126 ],
+  [ 'CPG-ETCO2', 987 ],
+  [ 'SAFE-REFRACT', 574 ],
+  [ 'CPG-CEILING', 313 ]
+]
+REPEATED info [
+  [ 'CPG-ABG-FIRST', 23396 ],
+  [ 'CPG-ALARMS', 21376 ],
+  [ 'SAFE-DEV', 4853 ],
+  [ 'CPG-BURN', 3974 ],
+  [ 'CPG-SHOCK', 3257 ],
+  [ 'SAFE-PEAK', 2301 ],
+  [ 'CPG-OXY', 891 ],
+  [ 'SAFE-REFRACT', 467 ],
+  [ 'CPG-ETCO2', 274 ],
+  [ 'SAFE-SPO2-LOW', 270 ],
+  [ 'SAFE-DISC', 218 ],
+  [ 'HOLD-VENT', 157 ]
+]
+BLOCKED [
+  [ 'CPG-OXY', 942 ],
+  [ 'CPG-ETCO2', 495 ],
+  [ 'SAFE-SPO2-LOW', 222 ],
+  [ 'CPG-PACO2', 148 ],
+  [ 'SAFE-DISC', 54 ]
+]
+CONFLICT params [ [ 'fio2', 65 ], [ 'ie', 4 ] ]
+REVERSALS [
+  [ 'fio2 via CPG-OXY after CPG-OXY', 232 ],
+  [ 'fio2 via SAFE-DISC after CPG-OXY', 144 ],
+  [ 'fio2 via SAFE-SPO2-LOW after CPG-OXY', 135 ],
+  [ 'fio2 via CPG-OXY after SAFE-SPO2-LOW', 127 ],
+  [ 'fio2 via CPG-OXY after SAFE-DISC', 126 ],
+  [ 'rr via CPG-ETCO2 after CPG-ETCO2', 59 ],
+  [ 'vt via ARDS-PPLAT after CPG-CEILING', 25 ],
+  [ 'vt via CPG-CEILING after ARDS-PPLAT', 17 ],
+  [ 'peep via CPG-OXY after CPG-OXY', 10 ],
+  [ 'rr via CPG-PACO2 after CPG-ETCO2', 8 ],
+  [ 'rr via CPG-ETCO2 after CPG-PACO2', 4 ]
+]

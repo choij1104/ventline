@@ -8,6 +8,7 @@ struct VentView: View {
     @State private var showSettings = false
     @State private var showLog = false
     @State private var showAll = false
+    @State private var showGas = false
 
     var body: some View {
         NavigationStack {
@@ -32,7 +33,7 @@ struct VentView: View {
                     }
                     .padding(.horizontal, 14).padding(.vertical, 10)
                 }
-                .onChange(of: store.session?.checklist?.title) { _, _ in withAnimation { proxy.scrollTo("top", anchor: .top) } }
+                .onChange(of: store.checkSeq) { _, _ in withAnimation { proxy.scrollTo("top", anchor: .top) } }
             }
             .screen()
             .navigationTitle("VENTLINE")
@@ -45,9 +46,20 @@ struct VentView: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) { InfoButton() }
             }
+            .safeAreaInset(edge: .bottom) { if store.session != nil { runBar } }
+            .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Button("Done") { hideKeyboard() }
+                    Spacer()
+                    Button { run() } label: { Text("Run check").bold() }
+                }
+            }
             .sheet(isPresented: $showSettings) { if let s = store.session { SettingsSheet(session: s) } }
             .sheet(isPresented: $showLog) { LogView() }
-            .onAppear { if let s = store.session, s.demo, m == Measurements() { m = s.lastMeas } }
+            .onAppear {
+                if let s = store.session, s.demo, m == Measurements() { m = s.lastMeas }
+                showGas = [m.ph, m.paco2, m.pao2, m.hco3].contains { $0 != nil }
+            }
         }
     }
 
@@ -62,26 +74,53 @@ struct VentView: View {
                 NumField(label: "SBP", value: $m.sbp)
                 NumField(label: "HR", value: $m.hr)
             }
-            Text("BLOOD GAS").font(VL.mono(11, .bold)).tracking(1.4).foregroundStyle(VL.faint).padding(.top, 4)
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
-                NumField(label: "pH", value: $m.ph)
-                NumField(label: "PaCO₂ mmHg", value: $m.paco2)
-                NumField(label: "PaO₂ mmHg", value: $m.pao2)
-                NumField(label: "HCO₃⁻ mEq/L", value: $m.hco3)
+            DisclosureGroup(isExpanded: $showGas) {
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                    NumField(label: "pH", value: $m.ph)
+                    NumField(label: "PaCO₂ mmHg", value: $m.paco2)
+                    NumField(label: "PaO₂ mmHg", value: $m.pao2)
+                    NumField(label: "HCO₃⁻ mEq/L", value: $m.hco3)
+                }
+                .padding(.top, 8)
+                if [m.ph, m.paco2, m.pao2, m.hco3].contains(where: { $0 != nil }) {
+                    Button("Clear blood gas") { m.ph = nil; m.paco2 = nil; m.pao2 = nil; m.hco3 = nil }
+                        .font(VL.ui(14)).foregroundStyle(VL.dim).frame(minHeight: 40)
+                }
+            } label: {
+                Text(gasLabel).font(VL.mono(12, .bold)).tracking(1.2).foregroundStyle(VL.dim)
             }
+            .tint(VL.dim)
+            .frame(minHeight: 44)
             ToggleRow(title: "Sudden change (acute drop)", on: $m.acute)
             ToggleRow(title: "Breath stacking seen", on: $m.stack)
             ForEach(problems, id: \.self) { p in
                 Text(p).font(VL.ui(14, .medium)).foregroundStyle(VL.red)
             }
-            PrimaryButton(title: "Run check", color: VL.amber) {
-                hideKeyboard()
-                problems = store.runCheck(m)
-                if problems.isEmpty { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
-            }
             Text("SpO₂, EtCO₂ and peak pressure are enough to start. Add plateau and a blood gas when you have them. Re-measure about 5 minutes after any change.")
                 .font(VL.ui(13)).foregroundStyle(VL.faint).fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    var gasLabel: String {
+        let has = [m.ph, m.paco2, m.pao2, m.hco3].contains { $0 != nil }
+        return has ? "BLOOD GAS · ENTERED" : "BLOOD GAS (IF YOU HAVE ONE)"
+    }
+
+    func run() {
+        hideKeyboard()
+        problems = store.runCheck(m)
+        if problems.isEmpty { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
+    }
+
+    var runBar: some View {
+        VStack(spacing: 6) {
+            if let p = problems.first {
+                Text(p).font(VL.ui(13, .medium)).foregroundStyle(VL.red).lineLimit(2)
+            }
+            PrimaryButton(title: "Run check", color: VL.amber) { run() }
+        }
+        .padding(.horizontal, 14).padding(.top, 8).padding(.bottom, 6)
+        .background(.ultraThinMaterial)
     }
 }
 
@@ -184,9 +223,28 @@ struct ChecklistPanel: View {
                 }
                 .padding(12)
                 .background(VL.panel2)
-                ForEach(Array(cl.items.enumerated()), id: \.element.id) { idx, it in
+                ForEach(Array(cl.items.enumerated()).filter { $0.element.state != .known }, id: \.element.id) { idx, it in
                     row(idx, it, active: idx == cl.activeIndex)
                     Divider().overlay(VL.line)
+                }
+                if cl.knownCount > 0 {
+                    DisclosureGroup {
+                        VStack(alignment: .leading, spacing: 6) {
+                            ForEach(cl.items.filter { $0.state == .known }) { it in
+                                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                                    Text("✓").font(VL.mono(13, .bold)).foregroundStyle(VL.faint)
+                                    Text(it.rec.title).font(VL.ui(14)).foregroundStyle(VL.dim).fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
+                            Text("Checked earlier for this patient and unchanged. A new value or a warning opens it again.")
+                                .font(VL.ui(12)).foregroundStyle(VL.faint).fixedSize(horizontal: false, vertical: true)
+                        }
+                        .padding(.top, 6)
+                    } label: {
+                        Text("ALREADY CHECKED (\(cl.knownCount))").font(VL.mono(12, .bold)).foregroundStyle(VL.faint)
+                    }
+                    .tint(VL.faint)
+                    .padding(.horizontal, 12).frame(minHeight: 44)
                 }
                 if cl.activeIndex == nil {
                     Text("Checklist complete. Re-measure in about 5 minutes, then run the next check.")
@@ -206,7 +264,7 @@ struct ChecklistPanel: View {
     @ViewBuilder func row(_ idx: Int, _ it: ChecklistItem, active: Bool) -> some View {
         let r = it.rec
         let mark: String = {
-            switch it.state { case .open: return active ? "▸" : "○"; case .done, .sensed: return "✓"; case .skip: return "–"; case .recheck: return "↻" }
+            switch it.state { case .open: return active ? "▸" : "○"; case .done, .sensed, .known: return "✓"; case .skip: return "–"; case .recheck: return "↻" }
         }()
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -264,6 +322,7 @@ struct ChecklistPanel: View {
         case .skip: return "SKIPPED"
         case .recheck: return "SUPERSEDED — RECHECK"
         case .done: return it.acknowledged ? "CHECKED" : "DONE"
+        case .known: return "ALREADY CHECKED"
         case .open: return nil
         }
     }
