@@ -59,7 +59,7 @@ jobs:
         run: |
           set -x
           APP=$(find "$RUNNER_TEMP/dd" -name VENTLINE.app -path '*iphonesimulator*' | head -1)
-          DEV=$(xcrun simctl list devices available | grep -E 'iPhone 1[6-9] Pro Max \(' | head -1 | grep -oE '[0-9A-F-]{36}')
+          DEV=$(xcrun simctl list devices available | grep -E 'iPhone 1[6-9] Pro \(' | head -1 | grep -oE '[0-9A-F-]{36}')
           [ -n "$DEV" ] || DEV=$(xcrun simctl list devices available | grep -E 'iPhone' | head -1 | grep -oE '[0-9A-F-]{36}')
           xcrun simctl boot "$DEV" || true
           xcrun simctl bootstatus "$DEV" -b
