@@ -1,7 +1,8 @@
 # VENTLINE 1.0 — App Store Connect metadata (draft)
 
-- App name: VENTLINE
-- Subtitle (30 max): Field Mechanical Ventilation
+- App Store name (30 max): VENTLINE: Setup to Sustain
+- Subtitle (30 max): Field Mechanical Vent Handbook
+- Home-screen name (CFBundleDisplayName): VENTLINE
 - Bundle ID: com.hakoya.ventline · SKU: VENTLINE-IOS-001
 - Seller: HAKOYA LLC · Copyright: © 2026 HAKOYA LLC
 - Primary category: Medical · Secondary: Reference
@@ -18,7 +19,7 @@ Set It Right. Keep It Right. Initial settings, one-step-at-a-time adjustments an
 ventilator,ventilation,PEEP,FiO2,ARDS,ARDSnet,TCCC,PFC,paramedic,flight,transport,critical care,JTS
 
 ## Description
-VENTLINE is a field guide for running a mechanical ventilator — from the first settings to the next problem.
+VENTLINE is a field handbook for running a mechanical ventilator — from setup to sustain: the first settings, every adjustment after them, and the next problem.
 
 Built for paramedics, flight medics and critical care transport crews who manage ventilated patients in the field, in the aircraft and in prolonged field care. It works fully offline and gives the same answer every time for the same inputs. Every step names its source.
 
